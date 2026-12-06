@@ -1,0 +1,14 @@
+/* Pure helpers: quantities are scaled only when unambiguous. */
+(() => {
+ const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+ const fmt=n=>Number(n.toFixed(3)).toLocaleString('es-MX',{maximumFractionDigits:3,useGrouping:false});
+ const units={g:['g',1],gr:['g',1],grs:['g',1],gramo:['g',1],gramos:['g',1],kg:['g',1000],kilo:['g',1000],kilos:['g',1000],mg:['g',.001],ml:['ml',1],l:['ml',1000],litro:['ml',1000],litros:['ml',1000],pza:['pza',1],pzas:['pza',1],pieza:['pza',1],piezas:['pza',1],unidad:['pza',1],unidades:['pza',1],taza:['taza',1],tazas:['taza',1],cda:['cda',1],cdas:['cda',1],cucharada:['cda',1],cucharadas:['cda',1],cdta:['cdta',1],cdtas:['cdta',1],cucharadita:['cdta',1],cucharaditas:['cdta',1],gota:['gota',1],gotas:['gota',1],hoja:['hoja',1],hojas:['hoja',1],pizca:['pizca',1],pizcas:['pizca',1]};
+ const equip=s=>/^(?:papel|molde|aro\b|manga\b|duya\b|carton|acetato|espatula|charola|bandeja|base de carton|film\b|recipiente|cortador|brocha|palillo|tabla|termometro)/.test(norm(s));
+ function quantity(q){let s=String(q??'').trim().replace(/([¼½¾⅓⅔⅛])/g,(_,v)=>' '+({'¼':'1/4','½':'1/2','¾':'3/4','⅓':'1/3','⅔':'2/3','⅛':'1/8'}[v])).trim();let m=s.match(/^(?:(\d+)\s+)?(\d+(?:[.,]\d+)?)(?:\s*\/\s*(\d+))?\s*([a-záéíóúñ]+\.?)(?:\s*)$/i);if(!m)return null;let n=Number(m[2].replace(',','.'));if(m[3])n/=Number(m[3]);if(m[1])n+=Number(m[1]);let u=units[norm(m[4]).replace(/\.$/,'')];return u&&Number.isFinite(n)&&n>=0?{n,unit:m[4],base:u[0],mult:u[1]}:null}
+ function scale(q,f,name){const p=quantity(q);return f!==1&&p&&!equip(name)?fmt(p.n*f)+' '+p.unit:String(q??'')}
+ function mold(shape,a,b){return shape==='circle'?Math.PI*(a/2)**2:a*b}
+ function convert(n,from,to,density){const u={g:['m',1],kg:['m',1000],oz:['m',28.349523125],lb:['m',453.59237],ml:['v',1],l:['v',1000],taza:['v',240],cda:['v',15],cdta:['v',5]};if(from==='C'||from==='F'){if(!['C','F'].includes(to))throw Error('Elige dos unidades de temperatura.');return from===to?n:from==='C'?n*9/5+32:(n-32)*5/9}if(!u[from]||!u[to])throw Error('Unidades incompatibles.');let x=n*u[from][1];if(u[from][0]!==u[to][0]){if(!(density>0))throw Error('Introduce la densidad medida de ese ingrediente en g/ml.');x=u[from][0]==='m'?x/density:x*density}return x/u[to][1]}
+ function shopping(items,f){return items.filter(x=>x.type==='ingredient'&&!equip(x.name)).map(x=>{const p=quantity(x.qty);return {id:crypto.randomUUID(),name:x.name,qty:scale(x.qty,f,x.name),base:p?.base||'',amount:p?p.n*p.mult*f:null,checked:false}})}
+ function mergeRows(a,b){const out=a.map(x=>({...x}));for(const x of b){const i=out.find(y=>!y.checked&&!x.checked&&x.base&&y.base===x.base&&norm(y.name)===norm(x.name)&&Number.isFinite(y.amount)&&Number.isFinite(x.amount));if(i){i.amount+=x.amount;i.qty=fmt(i.amount)+' '+i.base}else out.push({...x})}return out}
+ globalThis.StudioCore={norm,fmt,quantity,scale,equip,mold,convert,shopping,mergeRows};
+})();

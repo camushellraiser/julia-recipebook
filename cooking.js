@@ -60,5 +60,5 @@
       if(count)count.textContent=n;if(progress)progress.value=n;
     }
   }
-  window.Cooking={render,update,ingredientLine};
+  window.Cooking={render,update,ingredientLine,model:r=>r.source==='archive'?window.COOKBOOK?.[r.id]:personal(r)};
 })();
