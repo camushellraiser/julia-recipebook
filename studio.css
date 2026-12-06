@@ -5,3 +5,37 @@
 @media print{html,body{background:white!important;color:#222!important;overflow:visible!important;height:auto!important}body>*:not(#detail){display:none!important}#detail{position:static!important;display:block!important;max-width:none!important;width:100%!important;max-height:none!important;overflow:visible!important;margin:0!important;border:0!important;box-shadow:none!important;background:white!important;color:#222!important}#detail .dialog-inner{padding:0!important;max-width:none!important}#detail .detail-actions,#detail .close,#detail .recipe-tools,#detail .cook-summary,#detail button,#detail input,#detail .cook-footnote{display:none!important}#detail .detail-cover{max-height:120px;max-width:260px;float:right;margin:0 0 12px 20px}#detail h2,#detail h3,#detail .ingredient-qty,#detail .step-copy,#detail .ingredient-name{color:#222!important}#detail section,#detail label,#detail aside,#detail details{background:white!important;color:#222!important;box-shadow:none!important;border-color:#ddd!important}#detail .cook-ingredient,#detail .cook-step{break-inside:avoid}#detail .cook-section-title,#detail .cook-component{break-after:avoid}#detail .cook-ingredient{grid-template-columns:1fr auto!important}#detail .cook-step label{grid-template-columns:auto 1fr!important}#detail .cook-component{clear:both}#detail .cook-reference summary span{display:none}}
 html[data-theme=dark] .cookbook{--cook-line:#58424b;--cook-soft:#3b2d34}html[data-theme=dark] #toast{background:#9a526b;color:white}html[data-theme=dark] .cook-flow .cook-techniques{background:#30242a}html[data-theme=dark] .searchbar input{background:transparent}html[data-theme=dark] .cook-reference{border-color:var(--line)}html[data-theme=dark] .cook-section-title h3,html[data-theme=dark] .cook-section-title span,html[data-theme=dark] .ingredient-qty,html[data-theme=dark] .cook-summary strong{color:var(--wine)}html[data-theme=dark] .cook-summary small,html[data-theme=dark] .cook-footnote{color:var(--muted)}#studioContent .shop-row input[type=checkbox]{width:22px;height:22px;padding:0;flex:none}#studioContent .shop-row label{margin:0;display:flex;align-items:center}#studioContent .studio-panel .form-grid{min-width:0}
 .studio-error{padding:12px;border:1px solid var(--rose);border-radius:10px;color:var(--wine);background:var(--cream)}.recipe-tools #recipeTimer{min-width:44px}.studio-panel .subtle{font-size:12px}.studio-panel input[type=date]{max-width:100%}
+
+/* Visible theme toggle and iPhone-safe editor. */
+.theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:30px;border:1px solid var(--line);background:var(--paper);color:var(--wine);font-size:13px;font-weight:650;min-height:44px;padding:9px 14px;white-space:nowrap}
+#themeSymbol{font-size:19px;line-height:1}
+.theme-toggle:hover{border-color:var(--rose)}
+#editor{max-inline-size:calc(100% - 24px);overflow-x:hidden;overscroll-behavior-x:none}
+#recipeForm{width:100%;max-width:100%;min-width:0;overflow-wrap:break-word}
+#recipeForm>*{min-width:0;max-width:100%}
+#recipeForm .form-grid,#studioContent .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#recipeForm label,#recipeForm label>*{min-width:0;max-width:100%}
+#recipeForm input:not([type=file]),#recipeForm select,#recipeForm textarea{display:block;width:100%;min-width:0;max-width:100%;font-size:16px;box-sizing:border-box}
+#recipeForm textarea{resize:vertical}
+html[data-theme=dark] #recipeForm input:not([type=file]),html[data-theme=dark] #recipeForm textarea,html[data-theme=dark] #recipeForm select,html[data-theme=dark] .dialog-inner input:not([type=file]):not([type=checkbox]),html[data-theme=dark] .dialog-inner textarea,html[data-theme=dark] .dialog-inner select{color-scheme:dark;background:var(--paper);color:var(--ink);border-color:var(--line);-webkit-text-fill-color:var(--ink)}
+html[data-theme=dark] #recipeForm input::placeholder,html[data-theme=dark] #recipeForm textarea::placeholder{color:var(--muted);-webkit-text-fill-color:var(--muted);opacity:1}
+.editor-attachments{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 4px;max-width:100%}
+#recipeForm .upload-field{position:relative;display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--paper);margin:0;overflow:hidden;cursor:pointer}
+.upload-title{font-size:14px;font-weight:700}.upload-description{font-weight:400;font-size:12px;color:var(--muted);line-height:1.45}
+.upload-pick{display:flex;align-items:center;justify-content:center;gap:7px;color:var(--wine);background:var(--cream);border:1px dashed var(--line);border-radius:10px;padding:12px 8px;text-align:center;min-height:44px;font-size:13px;white-space:normal}
+.upload-field input[type=file]{position:absolute;inset:0;width:100%;height:100%;max-width:100%;opacity:0;cursor:pointer}
+.upload-field:focus-within{outline:3px solid var(--rose);outline-offset:2px}
+.upload-status{display:block;white-space:normal;overflow-wrap:anywhere;word-break:break-word;line-height:1.4;font-size:11px}
+#recipeForm .dialog-actions{flex-wrap:wrap;max-width:100%;min-width:0}
+@media(max-width:520px){
+ .top{grid-template-columns:minmax(0,1fr) auto}
+ .switch{grid-column:1;grid-row:2;min-width:0}
+ .switch button{min-width:0;padding-inline:7px}
+ .theme-toggle{grid-column:2;grid-row:2;min-height:42px;min-width:0;padding:7px 12px}
+ #recipeForm .editor-attachments{grid-template-columns:minmax(0,1fr);gap:10px}
+ #recipeForm .dialog-actions button{flex:1;min-width:0;white-space:normal}
+ #recipeForm .form-grid{gap:0 10px}
+ #recipeForm label small{overflow-wrap:break-word}
+ #recipeForm .studio-import{padding:10px}
+}
+@media(max-width:350px){#recipeForm .form-grid{grid-template-columns:minmax(0,1fr)}.top .brand{min-width:0}.theme-toggle{padding:7px 9px}.top .brand b{font-size:23px}}
