@@ -29,7 +29,14 @@ def doc_meta(id,a):
  return [any(r.bold or r.underline for r in p.runs if r.text.strip()) for p in ps]
 # Source-specific exceptions where typography or a line continuation obscures the intent.
 manual_ingredient={('1-11',125):('Decoración para muffins','varios a gusto'),('2-9',55):('Base de cartón','')}
-manual_notes={('1-1',43),('1-1',44),('1-1',45),('1-1',46),('1-1',47),('2-10',43),('3-10',58),('3-10',73),('3-6',15)}
+# The second recipe in class 1 has its own technique list; it is not a series of notes.
+technique_ranges={'1-1':range(42,48)}
+# Original diagram labels and numbering belong with reference material, not ingredients.
+diagram_sources={('2-10',42),('2-10',43)}
+heading_details={('3-10',58),('3-10',73),('3-11',41),('3-6',15)}
+classroom_sources={('1-1',64),('1-9',50),('2-11',43),('3-9',155),('4-10',117),('4-4',29)}
+# Keep useful mold/container measurements attached to their ingredient/material row.
+ingredient_details={('2-4',38),('2-6',35)}
 manual_headings={('3-9',29),('4-4',2),('4-4',8),('4-4',12),('4-4',15),('4-4',17),('4-4',25)}
 notes=re.compile(r'^(?:desechables|nota(?:s)?|recomendaci[oó]n|importante|tarea|tama[nñ]o|medidas|traer\b|esta clase|peso del huevo)\b[: ]',re.I)
 heading_words=re.compile(r'^(?:montaje|armado|terminaci[oó]n|decoraci[oó]n|ingredientes|preparaci[oó]n|t[eé]cnicas?)\s*:?$',re.I)
@@ -46,13 +53,25 @@ for p in sorted(glob.glob('documents/*.json')):
   if i<start: intro.append(n);continue
   if i>=end: reference.append(n);continue
   key=(id,i)
+  if i in technique_ranges.get(id,()):
+   items.append({'type':'technique','text':n,'source':i});continue
+  if key in diagram_sources:
+   items.append({'type':'diagram','text':n,'source':i});continue
+  if key in classroom_sources or re.match(r'^desechables\s*:',n,re.I):
+   items.append({'type':'classroom','text':n,'source':i});continue
+  if key in heading_details:
+   assert items and items[-1]['type']=='heading',(id,i)
+   items[-1]['detail']=n;items[-1]['detailSource']=i;continue
+  if key in ingredient_details:
+   assert items and items[-1]['type']=='ingredient',(id,i)
+   items[-1]['detail']=n;items[-1]['detailSource']=i;continue
   q=manual_ingredient.get(key) or qtysplit(t)
   if q: items.append({'type':'ingredient','name':q[0],'qty':q[1],'source':i});continue
   if re.fullmatch(r'ingredientes\s*:',plain(n)):items.append({'type':'marker','text':n,'source':i});continue
   if n.startswith('(') and n.endswith(')') and items and items[-1]['type']=='ingredient':
    # Keep dimension and ingredient variant continuations attached to their exact source row.
    items[-1]['detail']=n;items[-1]['detailSource']=i;continue
-  if key in manual_notes or notes.match(n) or n.startswith('(') or plain(n) in ('tecnicas:', 'tecnicas'):
+  if notes.match(n) or n.startswith('(') or plain(n) in ('tecnicas:', 'tecnicas'):
    items.append({'type':'note','text':n,'source':i});continue
   # Split headings containing an inline instruction, preserving both strings.
   m=re.match(r'^(Montaje|Armado|Preparaci[oó]n)\s*:\s*(.+)$',n,re.I)
