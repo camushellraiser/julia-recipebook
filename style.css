@@ -2,3 +2,77 @@
 
 /* Keep the complete illustration visible at every card and detail aspect ratio. */
 .cover .recipe-artwork{max-height:none}
+
+/* Shared professional recipe layout: archive and personal. */
+.cookbook{--cook-line:#e9ded6;--cook-soft:#f7eee6;color:var(--ink);font-family:var(--font);line-height:1.55;overflow-wrap:anywhere}
+#recipeBody.cookbook,.doc-content:has(.cookbook){overflow:visible}
+.cook-summary{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 24px}
+.cook-summary>div{background:linear-gradient(145deg,#f9f0e8,#fffdfa);border:1px solid var(--cook-line);border-radius:15px;padding:15px 16px;min-width:0;display:flex;flex-direction:column;gap:3px}
+.cook-summary>div>span{font-size:10px;letter-spacing:1.3px;font-weight:750;color:var(--rose)}
+.cook-summary strong{font:normal 28px/1.2 Georgia,serif;color:var(--wine);font-variant-numeric:tabular-nums}
+.cook-summary strong b{font-weight:inherit}
+.cook-summary small{font-size:12px;color:var(--muted)}
+.cook-summary progress{width:100%;height:6px;appearance:none;-webkit-appearance:none;border:0;border-radius:9px;overflow:hidden;margin:8px 0 0;background:#e9dcd6;accent-color:var(--wine)}
+.cook-summary progress::-webkit-progress-bar{background:#e9dcd6;border-radius:9px}
+.cook-summary progress::-webkit-progress-value{background:#9b6274;border-radius:9px}
+.cook-summary progress::-moz-progress-bar{background:#9b6274;border-radius:9px}
+.cook-flow{display:flex;flex-direction:column;gap:13px}
+.doc-content .cook-component{font:normal 24px/1.25 Georgia,serif;color:var(--wine);margin:15px 0 0;padding:0}
+.doc-content .cook-component.major{font-size:27px;line-height:1.22;padding:15px 0 10px;border-bottom:2px solid #dbc0ba;margin-top:22px}
+.cook-component+ .cook-component{margin-top:0}
+.cook-section{border:1px solid var(--cook-line);border-radius:15px;background:#fffdfa;overflow:hidden}
+.cook-section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 15px;background:var(--cook-soft);border-bottom:1px solid var(--cook-line)}
+.doc-content .cook-section-title h3{font:650 14px/1.35 var(--font);margin:0;color:var(--wine)}
+.cook-section-title>span{font-size:10px;letter-spacing:1px;font-weight:750;color:var(--muted)}
+.dialog-inner .cook-ingredient{display:grid;grid-template-columns:24px minmax(0,1fr) minmax(0,38%);align-items:center;gap:12px;padding:12px 15px;margin:0;font:inherit;color:var(--ink);cursor:pointer;border-bottom:1px solid var(--cook-line);text-align:left}
+.cook-ingredient:last-child{border-bottom:0}
+.dialog-inner .cook-ingredient input,.dialog-inner .cook-step input{width:21px;height:21px;min-width:21px;margin:0;padding:0;accent-color:var(--wine);cursor:pointer}
+.ingredient-name{min-width:0;line-height:1.42}
+.ingredient-name small{display:block;margin-top:4px;font-size:.76em;line-height:1.4;color:var(--muted)}
+.ingredient-qty{font-weight:650;text-align:right;line-height:1.4;font-variant-numeric:tabular-nums;color:var(--wine);overflow-wrap:anywhere}
+.qty-missing{color:var(--muted);font-weight:400}
+.cook-ingredient:has(input:checked){background:#f3eee6;color:#8a7c72}
+.cook-ingredient:has(input:checked) .ingredient-name,.cook-ingredient:has(input:checked) .ingredient-qty{text-decoration:line-through;opacity:.64}
+.cook-steps{list-style:none;margin:0;padding:0}
+.cook-step{margin:0;padding:0;border-bottom:1px solid var(--cook-line)}
+.cook-step:last-child{border-bottom:0}
+.dialog-inner .cook-step label{display:grid;grid-template-columns:26px minmax(0,1fr) 24px;align-items:start;gap:12px;padding:15px;margin:0;font:inherit;cursor:pointer;color:var(--ink)}
+.cook-step input{grid-column:3;grid-row:1;align-self:start;margin-top:3px!important}
+.step-number{grid-column:1;grid-row:1;background:#f0e2db;border:1px solid #e6d4cd;border-radius:10px;display:grid;place-items:center;width:26px;height:30px;color:var(--wine);font:700 14px var(--font);font-variant-numeric:tabular-nums}
+.step-copy{grid-column:2;grid-row:1;line-height:1.65;text-align:left;white-space:pre-wrap;hyphens:auto}
+.cook-step:has(input:checked) .step-copy{color:var(--muted);opacity:.75;text-decoration:line-through}
+.cook-step:has(input:checked) .step-number{background:#e4e8d7;color:#536c4b;border-color:#cfd7c1}
+.cook-note{border-left:3px solid #c69b75;background:#f8f0e5;border-radius:0 11px 11px 0;padding:12px 15px;color:#6e5647}
+.cook-note>span{font-size:10px;font-weight:750;letter-spacing:1.2px;color:#92704e}
+.cook-note p{margin:4px 0 0;line-height:1.55;white-space:pre-wrap;text-align:left;font-size:.94em}
+.cook-reference{border:1px solid var(--cook-line);border-radius:12px;overflow:hidden;margin-top:15px}
+.cook-reference summary{padding:13px 15px;font-weight:650;color:var(--wine);cursor:pointer;font-size:14px}
+.cook-reference summary span{float:right;font-size:12px;color:var(--muted);font-weight:400}
+.cook-reference>div{padding:0 15px 13px;border-top:1px solid var(--cook-line)}
+.cook-reference>div p{font-size:.9em;margin:10px 0;line-height:1.55;white-space:normal;text-align:left}
+.cook-footnote{font-size:12px;color:var(--muted);line-height:1.55;margin-top:22px}
+#detail.cooking{width:min(860px,calc(100% - 24px))}
+.cooking .detail-actions{position:sticky;top:0;z-index:3;background:var(--paper);padding:10px 0;border-bottom:1px solid var(--line);margin-top:12px}
+.cooking .doc-content{font-size:18px;line-height:1.65}
+.cooking .cook-ingredient{padding-block:15px}
+.cooking .cook-step label{padding-block:17px}
+.cooking .cook-section-title h3{font-size:16px}
+.cooking .cook-summary strong{font-size:31px}
+.cooking .cook-flow{gap:16px}
+@media(max-width:520px){
+ .cook-summary{gap:8px;margin-bottom:18px}
+ .cook-summary>div{padding:12px 10px}
+ .cook-summary>div>span{font-size:9px;letter-spacing:.7px}
+ .cook-summary strong{font-size:25px}
+ .cook-summary small{font-size:11px}
+ .dialog-inner .cook-ingredient{grid-template-columns:20px minmax(0,1fr) minmax(0,38%);gap:8px;padding:12px 10px}
+ .dialog-inner .cook-ingredient input,.dialog-inner .cook-step input{width:19px;height:19px;min-width:19px}
+ .dialog-inner .cook-step label{grid-template-columns:24px minmax(0,1fr) 20px;gap:9px;padding:13px 10px}
+ .step-number{width:24px;height:27px}
+ .cooking .doc-content{font-size:17px}
+ .cook-section-title{padding:10px}
+ .doc-content .cook-component{font-size:21px}
+ .doc-content .cook-component.major{font-size:23px}
+ .cooking .detail-actions{gap:6px;padding:8px 0}
+ .cooking .detail-actions button,.cooking .detail-actions a{font-size:12px;padding:9px 10px}
+}
