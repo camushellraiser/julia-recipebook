@@ -76,3 +76,16 @@
  .cooking .detail-actions{gap:6px;padding:8px 0}
  .cooking .detail-actions button,.cooking .detail-actions a{font-size:12px;padding:9px 10px}
 }
+
+/* Editorial reading: avoid splitting ordinary words; justify only on wider screens. */
+.cookbook,.step-copy,.cook-note p,.cook-reference>div p,.cook-footnote{
+  overflow-wrap:break-word;word-break:normal;hyphens:none;-webkit-hyphens:none;
+}
+.step-copy,.cook-note p,.cook-reference>div p{
+  text-align:left;text-wrap:pretty;
+}
+@media(min-width:700px){
+  .step-copy,.cook-note p,.cook-reference>div p{
+    text-align:justify;text-align-last:left;text-justify:inter-word;
+  }
+}
