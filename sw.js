@@ -1,4 +1,4 @@
-const CACHE='julia-atelier-v2';
+const CACHE='julia-atelier-v3';
 const FILES=['./','index.html','style.css?v=5','studio.css?v=2','catalog.js','artwork.js?v=2','cookbook-data.js?v=5','cooking.js?v=6','app.js?v=5','studio-core.js?v=1','studio.js?v=2','studio-import.js?v=1','studio-sync.js?v=1','manifest.webmanifest','assets/icon.svg','assets/icon-192.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('julia-atelier-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
