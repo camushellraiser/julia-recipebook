@@ -39,3 +39,11 @@ html[data-theme=dark] #recipeForm input::placeholder,html[data-theme=dark] #reci
  #recipeForm .studio-import{padding:10px}
 }
 @media(max-width:350px){#recipeForm .form-grid{grid-template-columns:minmax(0,1fr)}.top .brand{min-width:0}.theme-toggle{padding:7px 9px}.top .brand b{font-size:23px}}
+
+/* Balanced, compact footer credit on both desktop and iPhone. */
+footer{align-items:center;gap:12px;padding-block:22px max(22px,env(safe-area-inset-bottom));line-height:1.4}
+.footer-copy{min-width:0}
+.footer-credit{display:inline-flex;align-items:center;justify-content:flex-end;gap:6px;flex:none;white-space:nowrap;line-height:1.4}
+footer .footer-credit b{font:italic bold 16px/1 Georgia,serif;padding:0;color:var(--wine)}
+@media(max-width:520px){footer{font-size:11px;gap:10px}footer .footer-credit b{font-size:15px}}
+@media(max-width:359px){footer{flex-direction:column;text-align:center;gap:7px}.footer-credit{justify-content:center}}
